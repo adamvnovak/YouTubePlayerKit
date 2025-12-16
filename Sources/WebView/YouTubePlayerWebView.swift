@@ -5,7 +5,7 @@ import WebKit
 // MARK: - YouTubePlayerWebView
 
 /// A YouTube player web view.
-public class YouTubePlayerWebView: WKWebView {
+final class YouTubePlayerWebView: WKWebView {
     
     // MARK: Properties
     
