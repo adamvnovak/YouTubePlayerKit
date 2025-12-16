@@ -64,8 +64,8 @@ public final class YouTubePlayer: ObservableObject {
     /// The playback state subject.
     private(set) lazy var playbackStateSubject = CurrentValueSubject<PlaybackState?, Never>(nil)
     
-    /// The YouTube player web view.
-    private(set) lazy var webView: YouTubePlayerWebView = {
+    /// The YouTube player web view, with a transparent background.
+    public lazy var webView: YouTubePlayerWebView = {
         let webView = YouTubePlayerWebView(player: self)
         self.webViewEventSubscription = webView
             .eventSubject
@@ -75,6 +75,10 @@ public final class YouTubePlayer: ObservableObject {
                     webViewEvent: event
                 )
             }
+        //make webview background transparent!
+        webView.isOpaque = false
+        webView.backgroundColor = .clear
+        webView.scrollView.backgroundColor = .clear
         return webView
     }()
     
