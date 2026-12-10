@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import WebKit
 
 // MARK: - YouTubePlayer
 
@@ -49,6 +50,9 @@ public final class YouTubePlayer: ObservableObject {
     
     /// The configuration.
     public let configuration: Configuration
+    
+    /// Called with every player's web view configuration before its web view is made (scripts, handlers).
+    public static var prepareWebViewConfiguration: ((WKWebViewConfiguration) -> Void)?
     
     /// A Boolean value that determines whether logging is enabled.
     public var isLoggingEnabled: Bool {

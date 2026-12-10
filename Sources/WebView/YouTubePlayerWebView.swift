@@ -56,6 +56,7 @@ final class YouTubePlayerWebView: WKWebView {
                 } else {
                     configuration.preferences.setValue(isElementFullscreenEnabled, forKey: "fullScreenEnabled")
                 }
+                YouTubePlayer.prepareWebViewConfiguration?(configuration)
                 return configuration
             }()
         )
